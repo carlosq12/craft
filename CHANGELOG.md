@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **tree-sitter runtime bumped to 0.25**, with `tree-sitter-python` and
+  `tree-sitter-go` moved to `0.25.x` to match its peer range. The five native
+  grammars that still declare the old `^0.21` peer range — `tree-sitter-java`,
+  `tree-sitter-kotlin`, `tree-sitter-php`, `tree-sitter-r` and
+  `tree-sitter-typescript` — are pinned onto the single hoisted runtime with an
+  `overrides` block, so the tree resolves to exactly one copy of `tree-sitter`.
+  All seven grammars were verified to load and parse under 0.25.1; the stale
+  peer metadata does not reflect an ABI break. Note that the `overrides` key for
+  R must be the alias `tree-sitter-r`, not `@davisvaughan/tree-sitter-r`, or npm
+  ignores it. `allowScripts` keys were updated for the three moved versions.
+  Dependabot is told not to bump `tree-sitter-typescript` on its own, since
+  doing so re-breaks peer resolution.
+
 ## 0.13.0
 
 ### Added
