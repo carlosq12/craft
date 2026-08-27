@@ -72,6 +72,11 @@
   ones, and treats "no tier claims this file" as an explicit case rather than a
   non-null assertion, so the next tier added fails in the type checker instead of
   silently reporting drift. ([#236](https://github.com/trailhq/Graft/issues/236))
+- **`graft init --no-mcp` / `--no-hooks` were ignored for Claude Code.** Those
+  flags only reached `runHostsInit` (Cursor/Codex/…). `runInit` always wrote
+  `.mcp.json` and the Claude hook shim/settings. They now skip the matching
+  Claude Code writes too, `--dry-run` / the picker drop those paths, and a
+  later wiring refresh replays the stamp so an upgrade does not put them back.
 
 ### Added
 
